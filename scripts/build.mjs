@@ -6,7 +6,7 @@
  *   node scripts/build.mjs --offline   # use the local packument cache only
  *   node scripts/build.mjs --check     # fail when index.json is stale
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -81,6 +81,8 @@ async function build() {
   }
   await Promise.all(Array.from({ length: 8 }, fetchWorker))
 
+  // Download counts come from market.json's sort keys: scripts/select.mjs refreshes them
+  // from the catalog snapshot, while this build only re-reads package facts from npm.
   for (const entry of market.plugins) {
     const document = packuments.get(entry.name)
 
@@ -101,6 +103,12 @@ async function build() {
     assertRelativePath(relativeIcon, `${entry.name} icon`)
     if (entry.icon === undefined) iconFiles.set(relativeIcon, iconSvg(entry.name))
 
+    const sortKeys = entry.sortKeys ?? {}
+    for (const [key, value] of Object.entries(sortKeys)) {
+      if (!Object.hasOwn(market.sortKeys ?? {}, key)) fail(`${entry.name} uses undeclared sort key ${key}`)
+      if (typeof value !== 'number' || !Number.isFinite(value)) fail(`${entry.name} sort key ${key} must be a finite number`)
+    }
+
     const author = entry.author ?? authorOf(newest)
     const homepage = entry.homepage ?? (typeof newest.homepage === 'string' ? newest.homepage : undefined)
     const repository = entry.repository ?? repositoryOf(newest)
@@ -117,7 +125,7 @@ async function build() {
         category,
         labels,
         keywords: Array.isArray(newest.keywords) ? newest.keywords.filter((keyword) => typeof keyword === 'string') : [],
-        sortKeys: {},
+        sortKeys,
       },
       'dist-tags': tagMap(document, listed),
       versions: listed.map((version) => ({
@@ -169,6 +177,10 @@ async function build() {
     const file = join(ROOT, path)
     await mkdir(dirname(file), { recursive: true })
     await writeFile(file, content)
+  }
+  // Drop artwork left behind by plugins that are no longer listed.
+  for (const file of await readdir(join(ROOT, 'icons'))) {
+    if (file.endsWith('.svg') && !iconFiles.has(`icons/${file}`)) await unlink(join(ROOT, 'icons', file))
   }
   await writeFile(indexPath, serialized)
   console.log(`index.json written: ${plugins.length} plugins, ${plugins.reduce((count, plugin) => count + plugin.versions.length, 0)} versions`)

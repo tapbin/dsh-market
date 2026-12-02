@@ -1,33 +1,61 @@
 /**
- * Select the curated set of plugins published by this market.
+ * Select the plugins this market publishes, ranked by weekly npm downloads.
  *
- * Source: the community catalog at https://awesome-dsh-plugin.com (format 1, refreshed daily).
- * We only use it to find candidate package names; every entry is later re-read from npm by
- * build.mjs, which is what the published index claims.
+ * Candidate discovery comes from the community catalog at https://awesome-dsh-plugin.com:
+ * its index lists npm bundles in format 1, and its plugin records carry a weekly download
+ * snapshot. Every selected package is still re-read from npm by build.mjs, which is what
+ * the published index claims.
  *
- * Selection is editorial: compatible, recently published, described in both languages,
- * spread across the catalog's categories. No popularity metric is used.
- *
- * Usage:
- *   node scripts/select.mjs [--limit 120] [--refresh]
+ * Usage: node scripts/select.mjs [--limit 200] [--refresh]
  */
-import { writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import semver from 'semver'
-import { cachedJson } from './lib.mjs'
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
 const args = process.argv.slice(2)
-const LIMIT = args.includes('--limit') ? Number(args[args.indexOf('--limit') + 1]) : 120
+const LIMIT = args.includes('--limit') ? Number(args[args.indexOf('--limit') + 1]) : 200
 const REFRESH = args.includes('--refresh')
-const CATALOG_URL = 'https://awesome-dsh-plugin.com/index.json'
 const RUNTIME = '0.2.2-rc.5'
 const RECENT_DAYS = 120
+const INDEX_URL = 'https://awesome-dsh-plugin.com/index.json'
+const PLUGINS_URL = 'https://awesome-dsh-plugin.com/plugins.json'
 
-const catalog = await cachedJson(ROOT, 'catalog', 'awesome', CATALOG_URL, { refresh: REFRESH, ttl: 24 * 60 * 60 * 1000 })
+function cachedFile(name) {
+  return join(ROOT, '.cache', name)
+}
+
+async function load(url, name, ttlHours = 24) {
+  const file = cachedFile(name)
+  if (!REFRESH && existsSync(file)) {
+    const cached = JSON.parse(await readFile(file, 'utf8'))
+    if (Date.now() - (cached.fetchedAt ?? 0) < ttlHours * 60 * 60 * 1000) return cached.value
+  }
+  console.log(`fetching ${url} ...`)
+  const response = await fetch(url, { headers: { 'user-agent': 'dsh-market-index-builder' }, signal: AbortSignal.timeout(180_000) })
+  if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`)
+  const value = await response.json()
+  await writeFile(file, JSON.stringify({ fetchedAt: Date.now(), value }))
+  return value
+}
+
+const catalog = await load(INDEX_URL, 'catalog-index.json')
+const records = await load(PLUGINS_URL, 'catalog-plugins.json')
+
+const popularity = new Map()
+for (const record of records.plugins ?? []) {
+  const name = record.npm ?? record.name
+  if (typeof name !== 'string') continue
+  const downloads = typeof record.downloads === 'number' ? record.downloads : 0
+  const previous = popularity.get(name)
+  if (previous === undefined || downloads > previous.downloads) {
+    popularity.set(name, { downloads, stars: typeof record.stars === 'number' ? record.stars : 0 })
+  }
+}
+
 const now = Date.now() / 1000
-
 function text(value) {
   if (typeof value === 'string') return value
   if (value === null || typeof value !== 'object') return undefined
@@ -46,39 +74,37 @@ for (const plugin of catalog.plugins ?? []) {
   const zh = text(plugin.description?.zh)
   if (typeof en !== 'string' || en.trim().length < 40) continue
   if (typeof zh !== 'string' || zh.trim().length < 10) continue
+  const measured = popularity.get(plugin.name)
   candidates.push({
     name: plugin.name,
     description: { en: en.trim(), zh: zh.trim() },
     homepage: plugin.homepage,
     category: plugin.metadata?.category ?? 'other',
     publishTimestamp: version.publishTimestamp,
+    downloads: measured?.downloads ?? 0,
+    stars: measured?.stars ?? 0,
   })
 }
 
 console.log(`catalog: ${catalog.plugins?.length ?? 0} entries, candidates: ${candidates.length}`)
+console.log(`candidates with a download snapshot: ${candidates.filter((candidate) => candidate.downloads > 0).length}`)
 
-const byCategory = new Map()
-for (const candidate of candidates) {
-  const list = byCategory.get(candidate.category) ?? []
-  list.push(candidate)
-  byCategory.set(candidate.category, list)
-}
+const ranked = candidates
+  .filter((candidate) => candidate.downloads > 0)
+  .sort((left, right) => right.downloads - left.downloads || right.publishTimestamp - left.publishTimestamp)
 
-for (const list of byCategory.values()) list.sort((left, right) => right.publishTimestamp - left.publishTimestamp)
+const chosen = ranked.slice(0, LIMIT)
+console.log(`keeping the ${chosen.length} most downloaded:`)
+for (const candidate of chosen.slice(0, 20)) console.log(`  ${String(candidate.downloads).padStart(8)}  ${candidate.name}`)
 
-const perCategory = Math.max(3, Math.ceil(LIMIT / Math.max(1, byCategory.size)))
-const selected = []
-for (const list of byCategory.values()) selected.push(...list.slice(0, perCategory))
-selected.sort((left, right) => right.publishTimestamp - left.publishTimestamp)
-const chosen = selected.slice(0, LIMIT)
-
+const featured = new Set(chosen.slice(0, 12).map((candidate) => candidate.name))
 const categoryTitles = catalog.metadata?.categories ?? {}
 const usedCategories = [...new Set(chosen.map((candidate) => candidate.category))].sort()
 const market = {
   title: { en: 'DSH Plugin Market', zh: 'DSH 插件市场' },
   description: {
-    en: 'A curated, verified index of DeepSeek Harness plugin bundles from npm. Every listed version declares a bundle patch and is re-read from the registry.',
-    zh: '精选并校验过的 DeepSeek Harness 插件索引，全部来自 npm；每个列出版本都声明了 bundle patch，并重新从 registry 读取核对。',
+    en: 'DeepSeek Harness plugin bundles from npm, ordered by weekly downloads. Every listed version declares a bundle patch and is re-read from the registry.',
+    zh: '按 npm 周下载量排序的 DeepSeek Harness 插件索引，全部来自 npm；每个列出版本都声明了 bundle patch，并重新从 registry 读取核对。',
   },
   categories: Object.fromEntries(
     usedCategories.map((id) => {
@@ -90,15 +116,19 @@ const market = {
   labels: {
     featured: { title: { en: 'Featured', zh: '精选' } },
   },
+  sortKeys: {
+    downloads: { title: { en: 'Weekly downloads', zh: '周下载量' }, order: 'desc' },
+    stars: { title: { en: 'GitHub stars', zh: 'GitHub 星标' }, order: 'desc' },
+  },
   plugins: chosen.map((candidate) => ({
     name: candidate.name,
     description: candidate.description,
     category: candidate.category,
-    labels: [],
+    labels: featured.has(candidate.name) ? ['featured'] : [],
+    sortKeys: { downloads: candidate.downloads, ...(candidate.stars > 0 ? { stars: candidate.stars } : {}) },
     ...(typeof candidate.homepage === 'string' ? { homepage: candidate.homepage } : {}),
   })),
 }
 
 await writeFile(join(ROOT, 'market.json'), `${JSON.stringify(market, null, 2)}\n`)
 console.log(`market.json written: ${market.plugins.length} plugins across ${usedCategories.length} categories`)
-console.log(chosen.slice(0, 12).map((candidate) => candidate.name).join(', '))

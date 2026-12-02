@@ -38,7 +38,7 @@ export function cacheDir(root, name) {
 }
 
 /** Read a cached JSON file, refreshing it when missing, stale, or explicitly refreshed. */
-export async function cachedJson(root, folder, key, url, { refresh = false, ttl = CACHE_TTL_MS, offline = false } = {}) {
+export async function cachedJson(root, folder, key, url, { refresh = false, ttl = CACHE_TTL_MS, offline = false, fallbackUrl } = {}) {
   const dir = cacheDir(root, folder)
   const file = join(dir, `${createHash('sha1').update(key).digest('hex')}.json`)
   if (!refresh && existsSync(file)) {
@@ -46,15 +46,25 @@ export async function cachedJson(root, folder, key, url, { refresh = false, ttl 
     if (offline || Date.now() - (cached.fetchedAt ?? 0) < ttl) return cached.value
   }
   if (offline) throw new Error(`no cached copy of ${key}`)
-  const value = await fetchJson(url)
+  let value
+  try {
+    value = await fetchJson(url)
+  } catch (error) {
+    if (fallbackUrl === undefined) throw error
+    console.warn(`warning: ${key} not readable from the primary registry (${error.message}); trying the mirror`)
+    value = await fetchJson(fallbackUrl)
+  }
   await mkdir(dir, { recursive: true })
   await writeFile(file, JSON.stringify({ fetchedAt: Date.now(), value }))
   return value
 }
 
 export function packument(root, name, options) {
-  const url = `${REGISTRY}/${encodeURIComponent(name).replace('%40', '@')}`
-  return cachedJson(root, 'packuments', name, url, options)
+  const encoded = encodeURIComponent(name).replace('%40', '@')
+  const url = `${REGISTRY}/${encoded}`
+  // registry.npmjs.org throttles this host aggressively; the npmmirror replica serves the
+  // same documents and is used only when the primary registry fails.
+  return cachedJson(root, 'packuments', name, url, { ...options, fallbackUrl: `https://registry.npmmirror.com/${encoded}` })
 }
 
 export function validEngineRange(range) {
@@ -177,6 +187,53 @@ export function iconSvg(name) {
   <text x="32" y="41" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="26" font-weight="600" fill="#fff">${letters}</text>
 </svg>
 `
+}
+
+/**
+ * Weekly npm downloads per package, harvested from the registry search API.
+ *
+ * The downloads endpoint rate-limits this host hard, and its bulk form refuses scoped
+ * packages. Search results already carry `downloads.weekly` for 250 packages per page and
+ * are ordered roughly by popularity, so a handful of keyword queries covers the popular
+ * part of the ecosystem without thousands of per-package requests.
+ */
+export async function marketDownloads(root, { refresh = false, pages = 6 } = {}) {
+  const file = join(root, '.cache', 'search-downloads.json')
+  if (!refresh && existsSync(file)) {
+    const cached = JSON.parse(await readFile(file, 'utf8'))
+    if (Date.now() - (cached.fetchedAt ?? 0) < 24 * 60 * 60 * 1000) return new Map(Object.entries(cached.downloads ?? {}))
+  }
+  const queries = ['keywords:dsh-plugin', 'keywords:dsh-bundle', 'keywords:deepseek-harness', 'keywords:dsh', 'keywords:deepseek', 'dsh plugin deepseek harness']
+  const downloads = {}
+  let requests = 0
+  for (const query of queries) {
+    for (let from = 0; from < pages * 250; from += 250) {
+      const url = `https://registry.npmjs.org/-/v1/search?size=250&from=${from}&text=${encodeURIComponent(query)}`
+      let payload
+      for (let attempt = 0; attempt < 6; attempt += 1) {
+        const response = await fetch(url, { headers: { 'user-agent': USER_AGENT }, signal: AbortSignal.timeout(60_000) })
+        if (response.status === 429) {
+          await sleep(5000 * (attempt + 1))
+          continue
+        }
+        if (!response.ok) throw new Error(`search HTTP ${response.status}`)
+        payload = await response.json()
+        break
+      }
+      requests += 1
+      for (const object of payload?.objects ?? []) {
+        const weekly = object.downloads?.weekly
+        if (typeof weekly !== 'number') continue
+        const name = object.package.name
+        downloads[name] = Math.max(downloads[name] ?? 0, weekly)
+      }
+      await sleep(700)
+      if (requests % 5 === 0) console.log(`  search pages: ${requests} requests, ${Object.keys(downloads).length} packages`)
+    }
+  }
+  await writeFile(file, JSON.stringify({ fetchedAt: Date.now(), downloads }))
+  console.log(`  downloads harvested for ${Object.keys(downloads).length} packages`)
+  return new Map(Object.entries(downloads))
 }
 
 export function tagMap(packument, versions) {

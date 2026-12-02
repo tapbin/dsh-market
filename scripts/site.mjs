@@ -22,12 +22,13 @@ const cards = index.plugins
     const title = escape(pick(plugin.title) || plugin.name)
     const description = escape(pick(plugin.description))
     const category = plugin.metadata.category === undefined ? '' : escape(index.metadata.categories[plugin.metadata.category]?.title?.zh ?? plugin.metadata.category)
+    const downloads = plugin.metadata.sortKeys.downloads
     return `<li class="card">
       <img src="${escape(plugin.icon ?? '')}" alt="" width="56" height="56" loading="lazy">
       <div>
         <h2>${title}</h2>
         <p>${description}</p>
-        <p class="meta"><code>${escape(plugin.name)}</code>${category === '' ? '' : ` · ${category}`}</p>
+        <p class="meta"><code>${escape(plugin.name)}</code>${category === '' ? '' : ` · ${category}`}${downloads === undefined ? '' : ` · ↓${downloads.toLocaleString('en-US')}/周`}</p>
       </div>
     </li>`
   })
