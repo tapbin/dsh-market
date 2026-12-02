@@ -76,9 +76,12 @@ ${cards}
 </html>
 `
 
+// GitHub Pages serves the branch root, so the landing page lives beside index.json.
+await writeFile(join(ROOT, 'index.html'), html)
+
 await rm(OUT, { recursive: true, force: true })
 await mkdir(OUT, { recursive: true })
 await writeFile(join(OUT, 'index.json'), `${JSON.stringify(index, null, 2)}\n`)
 await cp(join(ROOT, 'icons'), join(OUT, 'icons'), { recursive: true })
 await writeFile(join(OUT, 'index.html'), html)
-console.log(`site written to _site: ${index.plugins.length} plugins`)
+console.log(`site written: index.html and _site/ (${index.plugins.length} plugins)`)

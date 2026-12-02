@@ -28,11 +28,15 @@ jobs:
         run: npm run build
       - name: Validate against the DSH reader
         run: npm run validate -- --verify-registry
+      - name: Render the landing page
+        run: node scripts/site.mjs
+        env:
+          MARKET_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
       - name: Commit refreshed data
         run: |
           git config user.name "dsh-market-bot"
           git config user.email "dsh-market-bot@users.noreply.github.com"
-          git add index.json icons
+          git add index.json icons index.html
           if git diff --cached --quiet; then
             echo "index is already current"
           else

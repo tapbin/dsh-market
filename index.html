@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH 插件市场</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --fg: #1f2328; --muted: #656d76; --card: #f6f8fa; --line: #d0d7de; --accent: #0969da; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --muted: #8b949e; --card: #161b22; --line: #30363d; --accent: #4493f8; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 48px 24px 72px; }
+  h1 { font-size: 34px; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 28px; }
+  .source { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 32px; }
+  .source code { word-break: break-all; }
+  .source a { color: var(--accent); }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .card { display: flex; gap: 16px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .card img { border-radius: 8px; flex: none; }
+  .card h2 { font-size: 17px; margin: 0 0 4px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .card .meta { margin-top: 8px; font-size: 12.5px; }
+  code { font-family: ui-monospace, "Cascadia Code", monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>DSH 插件市场</h1>
+  <p class="lead">精选并校验过的 DeepSeek Harness 插件索引，全部来自 npm；每个列出版本都声明了 bundle patch，并重新从 registry 读取核对。 · 120 plugins</p>
+  <div class="source">
+    在 DSH 中打开 <strong>插件 → 发现 → 添加索引源</strong>，填写：<br>
+    <code>https://tapbin.github.io/dsh-market/index.json</code><br>
+    命令行安装单个插件：<code>dsh plugin add &lt;name&gt;</code>
+  </div>
+  <ul>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-commit-plugin.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Commit Plugin</h2>
+        <p>IDEA 风格 Git 提交面板：逐文件 diff、勾选提交、pull、push、fetch、merge、rebase、分支切换，以及带凭据校验的远程管理。</p>
+        <p class="meta"><code>dsh-commit-plugin</code> · Git 与代码评审</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/feiyu-brain.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Feiyu Brain</h2>
+        <p>以人设为根的大脑内核，提供 9 个工具（status / wake / observe / tick / feel / app / lint / snapshot / diary）：带权重的命题随经历涨落、蜕皮成记忆，30 天回忆窗口，PAD 三维情绪，她自己的日记，手机/平板/电脑三具身体。</p>
+        <p class="meta"><code>feiyu-brain</code> · 记忆</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/kirkchinese-harness-forge.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Harness Forge</h2>
+        <p>装上它，Claude Code、Codex、OpenCode 的整个插件生态都将为你敞开：已经装着的，一键搬进来；市场里的，不装原工具也能直接装；接不住的，交给 DSH 自带的创造模式，写好适配器、自己验证。</p>
+        <p class="meta"><code>@kirkchinese/harness-forge</code> · 开发与运行时</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-document-view.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Document View</h2>
+        <p>为 DeepSeek Harness 增加分栏文档视图：文档居中显示，当前会话保留在右侧，支持按会话保存的开关、可调分隔线、布局预设与窄窗口切换。仅调整布局，编辑与预览沿用宿主原生查看器。</p>
+        <p class="meta"><code>dsh-document-view</code> · UI 增强</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-rea-gate.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Rea Gate</h2>
+        <p>按会话门控 REA 的逆向工具：REA 在宿主里只安装、注册一次，新会话默认看不到 mcp__rea__* 工具，在输入框工具条的开关上打开才出现，关掉即撤走且无需重启 DSH；agent 也可通过 rea_gate 工具切换，侧栏面板负责安装/更新 REA 与引擎状态。</p>
+        <p class="meta"><code>dsh-rea-gate</code> · 工具与能力</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/xiangyixie-dsh-superagent.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Superagent</h2>
+        <p>把一个目标拆成并行子任务并合成一份报告，运行状态落盘、宿主重启后可继续；每个 run 有调用数与 token 硬上限，并打印成本。它的 HTTP 路由没有 DSH 的访问检查，浏览器里打开的网页可以调用它们。</p>
+        <p class="meta"><code>@xiangyixie/dsh-superagent</code> · 工作流与自动化</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-zack-todocalendar.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Zack Todocalendar</h2>
+        <p>DSH 的本地日程与待办面板：日、周、月三种视图围着每天六个固定时间块，支持目标拆解、分类盒、进度与卡点快照、只追加的进展时间线、笔记与合集、间隔复习、每日运动处方，以及只往空槽排程的 calendar_read/calendar_write 工具。数据保存在本地 JSON 文件，无网络请求与遥测。</p>
+        <p class="meta"><code>dsh-zack-todocalendar</code> · 工作流与自动化</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-lazy-mount.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Lazy Mount</h2>
+        <p>把选中的重型插件推迟到启动约五秒后再加载，避免它们拖住启动；设置面板逐包显示真实唤醒耗时，并可维护「不能懒加载」的白名单。其 HTTP 路由未做 DSH 权限校验，浏览器中打开的任意网页都可能直接调用。</p>
+        <p class="meta"><code>dsh-lazy-mount</code> · 开发与运行时</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-freecad-draft.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Freecad Draft</h2>
+        <p>在 DeepSeek Harness 里画机械草稿：一句话描述零件就长成真实的轮廓（齿轮长齿、斜齿轮扭出螺旋面），右栏实时预览，每版写一个 .draftboard 文件。六个 draft 工具负责画、看、机构查表、转速推演、穿模与配合检查、STEP/STL 导出；只有「freecad 草稿」这一个预设会拿到它们。</p>
+        <p class="meta"><code>dsh-freecad-draft</code> · 工具与能力</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-session-path-export.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Session Path Export</h2>
+        <p>在会话头部「…」菜单和左侧会话行「…」菜单里各加一行：把会话导出成一个目录并复制绝对路径。目录里是官方 Markdown 全文（图片标签改写成相对链接）加上被引用的图片原字节，超过三天的导出自动清理；点击瞬间就占住剪贴板槽，导出再慢也复制得到。</p>
+        <p class="meta"><code>dsh-session-path-export</code> · 会话与消息</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-eplan.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Eplan</h2>
+        <p>给 DeepSeek Harness 加一个 EPLAN Electric P8 绘图模式，唯一直接工具是 run_code：12 个 mcp__eplan__* 工具建页、放符号与图元、连线并校验、导出预览、回滚操作、沉淀经验；录屏发进对话会先被切成阶段并附整页截图。仅 Windows，需本机已装 EPLAN…</p>
+        <p class="meta"><code>dsh-eplan</code> · 工具与能力</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-compact-panel.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Compact Panel</h2>
+        <p>补上「什么时候压」：轮末判定上下文占用，等 agent 真正空闲时执行官方 /compact，goal 继续时抢在下一轮之前。对话页面板多了按预设分别保存的阈值滑条、「立即压缩」与累计压缩次数，偏好存在 profile 边车文件里，拖动滑条不重启插件；压缩后端与 /compact 命令仍是官方的。</p>
+        <p class="meta"><code>dsh-compact-panel</code> · 会话与消息</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-composite-preset.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Composite Preset</h2>
+        <p>把 Codex 的操作模型做成一对外一个的 DeepSeek Harness 预设：调度层只读、只联网、只声明交付，靠 tools.guard 强制执行而不是靠提示词自律；执行层带 apply_patch 与 PTC 全工具。执行层提示词是设置里可编辑的十一段，每次保存只对改动的那段调一次模型，生成只供阅读的中文对照。…</p>
+        <p class="meta"><code>dsh-composite-preset</code> · 工作流与自动化</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-cross-memory.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Cross Memory</h2>
+        <p>DeepSeek Harness 的跨会话记忆：后台从会话中抽取耐久事实，按需召回相关记忆，维护分层摘要、persona 快照与承诺台账；数据默认留在本机，可选同步到自己的私有 Git 仓库。</p>
+        <p class="meta"><code>dsh-cross-memory</code> · 记忆</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-codearts-dock.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Codearts Dock</h2>
+        <p>将华为云码道模型接入 DeepSeek Harness，提供手动账号切换、积分提醒、模型预设、本机请求记录和密码加密配置备份。注册 codearts provider，同一时间仅启用一个码道接入插件。它的 HTTP 路由没有 DSH 的访问检查，浏览器里打开的网页可以调用它们。</p>
+        <p class="meta"><code>dsh-codearts-dock</code> · 模型与账号接入</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-aoci-panel.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Aoci Panel</h2>
+        <p>DSH 的 AOCI 认知面板：多工作区总览、单仓库索引与治理视图、MCP 绑定诊断，以及引导式/批量初始化。治理、校验与引导式/批量初始化需宿主机装有 aoci CLI；仅浏览索引不需要。</p>
+        <p class="meta"><code>dsh-aoci-panel</code> · UI 增强</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-workbuddy-theme.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Workbuddy Theme</h2>
+        <p>把 DSH Web GUI 改成腾讯 WorkBuddy 桌面的样子：薄荷绿品牌色 #00c29a、灰阶侧栏、24px 圆角输入框配单层细描边、对话栏 848px。取值逐项取自 WorkBuddy v5.0.2 安装包里的设计令牌，不是照着照片调；只做浅色，纯 CSS，移除注入的样式即还原。</p>
+        <p class="meta"><code>dsh-workbuddy-theme</code> · 主题与外观</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/qiniu-dsh-agentapi.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Agentapi</h2>
+        <p>将七牛 AgentAPI 接入 DeepSeek Harness，以原生子智能体分派云端任务、查看实时消息并继续对话。</p>
+        <p class="meta"><code>@qiniu/dsh-agentapi</code> · 工具与能力</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-ide-database.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Ide Database</h2>
+        <p>仿 JetBrains Database 的数据源树与 SQL/Redis 控制台，附 15 个 agent 工具。SQL 需本机 Java 8+，Redis 不需要。</p>
+        <p class="meta"><code>dsh-ide-database</code> · 开发与运行时</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-qianwen.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Qianwen</h2>
+        <p>把 platform.qianwenai.com 接入 DSH：Token Plan 与按量付费双通道、模型目录与定价、Credits 额度查询与思考模式控制。</p>
+        <p class="meta"><code>dsh-qianwen</code> · 模型与账号接入</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/mars-sea-dsh-commandcode-provider.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Commandcode Provider</h2>
+        <p>非官方 Command Code 模型接入插件：注册 `commandcode` 路由，带实时模型目录与推理强度支持。</p>
+        <p class="meta"><code>@mars-sea/dsh-commandcode-provider</code> · 模型与账号接入</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-supersede.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Supersede</h2>
+        <p>输入框工具行左侧的按会话「接替」开关：运行中发送消息会中止当前轮，并由这条消息开启下一轮；空闲发送不受影响，需要忙碌回车为「排队」。</p>
+        <p class="meta"><code>dsh-supersede</code> · UI 增强</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/chenkai114-dsh-daemon.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Daemon</h2>
+        <p>将 DeepSeek Harness 的 web 服务（dsh web）注册为自启动、自愈的后台服务：LaunchAgent / systemd / cron 加 30 秒健康检查 watchdog，并提供 7 个 dsh_daemon_* 工具（安装/卸载/重装/状态/启动/停止/更新）。</p>
+        <p class="meta"><code>@chenkai114/dsh-daemon</code> · 开发与运行时</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/wjj865-code-dsh-orchestrator.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Orchestrator</h2>
+        <p>给 DeepSeek Harness 加一位协调者和一组子任务会话：主会话只拆活、用 task_create 派子会话、读 task_report 回报；每条任务进持久 SQLite 台账，带依赖、分组、写域与优先级队列。子会话报 done 落「已交付待确认」，追问窗口保留到你确认或超时收尾；其上还有把经验蒸馏进后续任…</p>
+        <p class="meta"><code>@wjj865-code/dsh-orchestrator</code> · AGI 架构探索</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/geml-gemworks.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Gemworks</h2>
+        <p>用 GEML 流程带 agent 干活：工作项按流程一步步走，做法记在它所属的那一步，右侧栏的看板页签显示每件事走到哪了。同时挂上 GEML 的 MCP 服务和技能；项目里有固化流程时，监督器按流程当前状态把关工具调用。需要 Node.js 22+；GEML MCP 服务器在会话启动时经…</p>
+        <p class="meta"><code>@geml/gemworks</code> · 工作流与自动化</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-sub2api.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Sub2api</h2>
+        <p>在设置页用邮箱和密码登录 Sub2API 中转站，不用手动粘贴密钥：插件自动创建密钥、同步模型目录，并把余额、用量与充值放在同一个面板。自带 deepseek-flash 并设为默认模型。</p>
+        <p class="meta"><code>dsh-sub2api</code> · 模型与账号接入</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-plugin-overview.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Plugin Overview</h2>
+        <p>本地已装插件总览：不下载插件，和插件市场搭配；一键收纳第三方插件设置，AI 整理备注与分组，配合健康诊断和启停，让插件不再乱而不知。</p>
+        <p class="meta"><code>dsh-plugin-overview</code> · UI 增强</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-compact-manager.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Compact Manager</h2>
+        <p>接管上下文压缩：手动与自动压缩都可选用模型压缩（支持备用模型兜底或直接使用备用模型），或选用机械折页——在本地把旧历史整理成摘要卡，不调用模型、不消耗 token；折页走官方压缩事务，被替换的原始事件仍以原序号留在只追加的会话日志里。代码改编自 dsh-compact-saviour、折页算法取自…</p>
+        <p class="meta"><code>dsh-compact-manager</code> · 会话与消息</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/gongwen-skill.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Gongwen Skill</h2>
+        <p>中文公文全流程处理工具：GB/T 9704 格式检查、自动修复、内容修订（红色标注+删除线）、模板生成、Markdown 转公文、版头/版记/页码注入，覆盖通知/请示/报告/函/会议纪要等 24 类公文。</p>
+        <p class="meta"><code>gongwen-skill</code> · 技能包</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/finogeeks2026-finshield-dsh.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Finshield Dsh</h2>
+        <p>Windows x64 安全沙箱，为 DSH Desktop 提供安全防护、进程隔离和权限控制。文件保护、目录保护：防误删，限制指定目录的读取、覆盖与删除；隐私保护：限制截屏、录屏、摄像头和麦克风访问；系统保护：约束进程、服务、注册表及桌面干扰。FinShield 首次启用需下载原生组件并经 Windows…</p>
+        <p class="meta"><code>@finogeeks2026/finshield-dsh</code> · 安全与权限</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-niuma-timer.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Niuma Timer</h2>
+        <p>挂在 DSH 输入框下方的「牛马费用计时器」手帐小卡——填好到手月薪与上下班时间，按当前薪资和已经过的计划工时估算今天与本月的大概收入（是估算，不是工资条）。内置极简/完整/趣味三种单行方案与按字段开关、隐藏全部金额只看进度、可按月浏览并多选批量调整工作日与休息日的工作日历、只读的今日时间轴、带面板状态与测试按钮的下班…</p>
+        <p class="meta"><code>dsh-niuma-timer</code> · UI 增强</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/lylgj-dsh-remote-suite.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Remote Suite</h2>
+        <p>本机、WSL、SSH、Docker 工作区统一到一个列表，右侧栏的文件与终端面板由本插件接管，并提供统一的 remote 工具。</p>
+        <p class="meta"><code>@lylgj/dsh-remote-suite</code> · 远程与移动端</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/iridensity_gray-dsh-session-notify.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Session Notify</h2>
+        <p>会话暂停或结束时提醒你：Windows 通知、提示音和可点击的屏幕卡片。</p>
+        <p class="meta"><code>@iridensity_gray/dsh-session-notify</code> · 通知与集成</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-codearts.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Codearts</h2>
+        <p>把华为云 CodeArts 接入 DeepSeek Harness：内置华为云 OAuth2 登录（PKCE + DPoP），也支持粘贴 token；登录后即可在 DSH 对话窗口使用 CodeArts 提供的模型。积分余额、即将过期额度与每日签到读 CodeArts 自己的积分接口，请求数与 token…</p>
+        <p class="meta"><code>dsh-codearts</code> · 模型与账号接入</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-daily-token.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Daily Token</h2>
+        <p>在 DSH 侧边栏显示每日 Token 用量和实时生成速度（估算）。其 HTTP 路由未做 DSH 权限校验，浏览器中打开的任意网页都可能直接调用。</p>
+        <p class="meta"><code>dsh-daily-token</code> · 用量与计费</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-hello84.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Hello84</h2>
+        <p>Hello &#39;84（你好 84）：在 DeepSeek Harness 角落养一台活着的 1984 Macintosh，不绑定任何主题，支持多态复古屏保、InnerLife 自主琢磨冒泡、双模 Mini DSH 副脑、复古命令行终端、翻页便签、软盘 Markdown/长图导出、闹钟、MacPaint 与扫雷。</p>
+        <p class="meta"><code>dsh-hello84</code> · UI 增强</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-context.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Context</h2>
+        <p>DSH 上下文洞察面板：Context 仪表盘 + /context命令 + Context 浏览器，查看 Context的分类组成、内容详情、演进趋势、压缩/注入事件、统计等一站式 Context 全生命周期管理。</p>
+        <p class="meta"><code>dsh-context</code> · 用量与计费</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-quadrant-todo.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Quadrant Todo</h2>
+        <p>DSH 侧栏的四象限待办管理器，带月/周日历视图、周期完成率统计、系统通知与飞书通知（飞书需已装 DSH 飞书集成），以及中国法定工作日和艾宾浩斯记忆曲线等重复规则。基于 Natte/dsh-sidebar-todo 0.2.3 大幅改写；不要与上游同装——两者注册同一个 /todo/api 路由并共用同一份…</p>
+        <p class="meta"><code>dsh-quadrant-todo</code> · 工作流与自动化</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/deepseek-servant.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Deepseek Servant</h2>
+        <p>DSH 自主 AI 助理与多 Agent 协作：通过前台对话明确目标，后台规划、多 Worker 执行与结果验收，支持暂停接续、故障恢复、任务历史与成果记录、工作记忆和技能积累，提供标准本地模式及可选的实验性私有 Git 协作。</p>
+        <p class="meta"><code>deepseek-servant</code> · AGI 架构探索</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/240xu-dsh-websearch.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Websearch</h2>
+        <p>聚合网络搜索插件：一次查询并发分发到 11 个引擎（Exa、Parallel、DuckDuckGo、SearXNG、Brave、Tavily、Serper、Mojeek、DeepSeek、Anthropic、OpenAI），URL 去重后合并结果。设置面板卡片可开关后端、将 API Key…</p>
+        <p class="meta"><code>@240xu/dsh-websearch</code> · 浏览器与网页</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-wb-desk.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>WB Desk</h2>
+        <p>Agent 产物资料库：新建文件自动落位、修改已有文件先进「待确认」队列、读取时固定版本；附带从会话日志汇总的本地产物索引、带文档内搜索的文本与代码预览，以及可选的腾讯云 COS / S3 兼容存储 / WebDAV 双向镜像与 COS 预签名分享链接。它的 HTTP 路由没有 DSH…</p>
+        <p class="meta"><code>dsh-wb-desk</code> · 文档与渲染</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/240xu-dsh-message-ops.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Message Ops</h2>
+        <p>DSH 会话消息级回滚、单条删除与重放式恢复；操作以 append-only surface replace 实现，带确认提示和运行中会话保护。需 Node.js 23.5+。</p>
+        <p class="meta"><code>@240xu/dsh-message-ops</code> · 会话与消息</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-hgdb-convert-studio.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Hgdb Convert Studio</h2>
+        <p>把 Oracle 与 MySQL 的数据库对象按本地规则转换为瀚高 HGDB V9 可执行 SQL，SQL Server 走智能体改写。其 HTTP 路由未做 DSH 权限校验，浏览器中打开的任意网页都可能直接调用。</p>
+        <p class="meta"><code>dsh-hgdb-convert-studio</code> · 工具与能力</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-reverse-plugin.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Reverse Plugin</h2>
+        <p>DeepSeek Harness 的逆向工程预设：各领域技能装在同一个「逆向模式」里，由模型按目标类型（Web/JS、安卓、iOS）自行路由。当前 JS 领域包含三个技能（AST 解混淆、iv8 受控执行、JSVMP 恢复），并把 js-reverse-mcp 浏览器取证服务挂载为…</p>
+        <p class="meta"><code>dsh-reverse-plugin</code> · 工具与能力</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-cohub.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Cohub</h2>
+        <p>在 DeepSeek Harness 中编排编码任务：主代理只做调度、不亲自改文件，13 个技能按名路由模型，子代理读写权限隔离，规划与回复用中文。</p>
+        <p class="meta"><code>dsh-cohub</code> · 工作流与自动化</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-gis-dsh-video-studio-skill.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Video Studio Skill</h2>
+        <p>把 video-studio 技能注册进 DSH 技能目录。它按剧本生成中文旁白视频：edge-tts 合成旁白，时间轴由每条音频的实测时长反推而非按字数估算，Pillow 逐帧确定性渲染并把原始帧以 rawvideo 管道交给 ffmpeg，烧录字幕与 SRT/ASS 外挂字幕由同一条时间轴生成，物理建模音效与程序化…</p>
+        <p class="meta"><code>@dsh-gis/dsh-video-studio-skill</code> · 技能包</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-delete-turn.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Delete Turn</h2>
+        <p>DSH 消息删除插件：按条删除用户消息、按步骤删除思考与工具调用、按整条回复删除助手回答，经官方 surface-replace 契约从模型上下文移除并从可见转录隐藏，原始 append-only 日志不改写。</p>
+        <p class="meta"><code>dsh-delete-turn</code> · 会话与消息</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-cocos-workbench.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Cocos Workbench</h2>
+        <p>在 DSH 里驱动 Cocos Creator 4 项目——建项目、异步构建、本地预览、场景工具与右侧栏工作台。</p>
+        <p class="meta"><code>dsh-cocos-workbench</code> · 开发与运行时</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/suifei-dsh-ai-team.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>AI Team</h2>
+        <p>文渊阁：DeepSeek Harness 的 AI Team 工作台——有 owner 的 Task、独立验收、append-only 账本与并发 Project。请装进专用 profile（dsh plugin --profile ai-team add @suifei/dsh-ai-team），不要装进 web…</p>
+        <p class="meta"><code>@suifei/dsh-ai-team</code> · AGI 架构探索</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-tinyfish-search.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Tinyfish Search</h2>
+        <p>基于 TinyFish 的网页搜索提供方：把内置 web_search 接到 TinyFish Search API，每次搜索一次 GET，不消耗模型调用。</p>
+        <p class="meta"><code>dsh-tinyfish-search</code> · 浏览器与网页</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/lukstei-dsh-client-review-git.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Client Review Git</h2>
+        <p>在侧栏标签与分栏浮层提供只读 Git/GitButler 差异评审视图，支持行级引用与 git_review_present 工具。</p>
+        <p class="meta"><code>@lukstei/dsh-client-review-git</code> · Git 与代码评审</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/lukstei-dsh-session-handoff.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Session Handoff</h2>
+        <p>提供 /handoff 命令与上下文用量环，生成交接摘要并在新会话中续接，支持切换模型。</p>
+        <p class="meta"><code>@lukstei/dsh-session-handoff</code> · 会话与消息</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/lukstei-dsh-log.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Log</h2>
+        <p>将 Cordis 日志输出到标准输出或日志文件，支持按日志器名称分别配置输出级别阈值。</p>
+        <p class="meta"><code>@lukstei/dsh-log</code> · 开发与运行时</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/lukstei-dsh-client-notify.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Client Notify</h2>
+        <p>在会话停止或等待审批时发送桌面通知、播放提示音，并更新 PWA 应用角标计数。其 HTTP 路由未做 DSH 权限校验，浏览器中打开的任意网页都可能直接调用。</p>
+        <p class="meta"><code>@lukstei/dsh-client-notify</code> · 通知与集成</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/lukstei-dsh-client-pwa.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Client Pwa</h2>
+        <p>提供 Web App Manifest 与图标使 DSH 可作为 PWA 安装，并支持基于请求头与 CIDR 的反向代理免令牌登录。</p>
+        <p class="meta"><code>@lukstei/dsh-client-pwa</code> · 远程与移动端</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-daily-checkin.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Daily Checkin</h2>
+        <p>每天自动签到库街区（鸣潮/战双）、森空岛（明日方舟/终末地）和塔吉多（异环），签完可把结果推到 QQ。它的 HTTP 路由没有 DSH 的访问检查，浏览器里打开的网页可以调用它们。</p>
+        <p class="meta"><code>dsh-daily-checkin</code> · 用量与计费</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-ui-studio.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>UI Studio</h2>
+        <p>毛玻璃外观工作室：可调透明度与模糊度、图片或视频背景、六套浅色/深色表面配色、正文/代码/终端字号，以及可选的品牌标记。</p>
+        <p class="meta"><code>dsh-ui-studio</code> · 主题与外观</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-dudu.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Dudu</h2>
+        <p>多智能体协作工作区，在 DSH 里运行 Claude Code、Codex、Pi 等智能体，提供 Issue 看板、会话管理、个人助理、定时任务，以及 iPhone 和 Android 应用。</p>
+        <p class="meta"><code>dsh-dudu</code> · AGI 架构探索</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-memu-memory.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Memu Memory</h2>
+        <p>面向长篇 RP 与陪伴对话的记忆插件：三层记忆、逐轮召回、来源标注、角色与世界线边界、关系图、图片附件与独立 WebUI。</p>
+        <p class="meta"><code>dsh-memu-memory</code> · 记忆</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/twinsearth-w2m-dsh-plugin.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>W2m Dsh Plugin</h2>
+        <p>一条指令同时下发给所有在线的 Windows 与 macOS 机器，可跨网络跨区域：零依赖中继只通过出站连接与各机通信（Tailscale 内网、公网 VPS + TLS、或隧道），各机在各自的项目副本上执行，结果连同 commit、工作区指纹与命令哈希一并回传，因此&quot;环境不一致&quot;会被判为…</p>
+        <p class="meta"><code>@twinsearth/w2m-dsh-plugin</code> · 远程与移动端</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/qianhaoq-dsh-dota2ai.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Dota2ai</h2>
+        <p>在 DSH 侧边栏提供独立的 Dota 2 赛后复盘页（10 人记分板、经事实核查的录像证据卡、10 英雄逐秒走位与眼位小地图回放、教练追问栏、下局训练目标追踪）及 7 个 dota2ai_* 教练工具与 dota2ai 技能，基于从 dota2.ai 获取并缓存在本地的录像轨迹调用你配置的 DSH…</p>
+        <p class="meta"><code>@qianhaoq/dsh-dota2ai</code> · 娱乐</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/morsewayne-dsh-agy-acp.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Agy Acp</h2>
+        <p>将 Google Antigravity CLI（agy acp）以零冷启动长连接接入 DSH：支持 session/resume 与 session/load 三级会话恢复与精准缓存计量、聊天气泡原生工具卡片（Read/Diff/终端）、按需加载的分级反向 MCP 网关（含预设与预算控制）、跨模型自动审查转发、纯匿名…</p>
+        <p class="meta"><code>@morsewayne/dsh-agy-acp</code> · 模型与账号接入</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-mnemon.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Mnemon</h2>
+        <p>由 Mnemon 驱动的 DeepSeek Harness（DSH）跨 Agent、本地优先的持久记忆插件。它可在支持 Mnemon 的 Agent 之间共享长期记忆，并提供运行时记忆、可检索项目档案、语义召回、知识图谱和 Sidebar UI。</p>
+        <p class="meta"><code>dsh-mnemon</code> · 记忆</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-mobile-plugin.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Mobile Plugin</h2>
+        <p>DeepSeek Harness App 让你在手机上使用这台电脑或服务器上的 DeepSeek Harness。手机和平板都能用，安卓和苹果都支持。在手机上可以继续对话、查看文件、管理插件，也可以从正在用的这一台连上其他几台上的 DeepSeek Harness，分别打开来用。</p>
+        <p class="meta"><code>dsh-mobile-plugin</code> · 远程与移动端</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-tps-splitter.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Tps Splitter</h2>
+        <p>将 DeepSeek Harness 原生按会话计算 tok/s 的方式拆分为按模型计算。</p>
+        <p class="meta"><code>dsh-tps-splitter</code> · 用量与计费</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-token-plan-quota.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Token Plan Quota</h2>
+        <p>跟随当前模型供应商的额度徽标：DeepSeek、千问 Token Plan、阿里云费用中心取官方真值，Moonshot / OpenRouter 已接官方端点但字段未用真 Key 核对；其余只报本实例实测。</p>
+        <p class="meta"><code>dsh-token-plan-quota</code> · 用量与计费</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-fish-soul.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Fish Soul</h2>
+        <p>活在 QQ（经 SnowLuma / OneBot 11）、B站、抖音（抖音通道需一台常开的 Windows 桌面）三端的单角色智能体：人格卡与慢慢长出来的人格、按人隔离的记忆（艾宾浩斯衰减、可纠正、聊完自动记）、虚拟时钟驱动的作息与主动开口；设置面板共十个标签，覆盖检索、人格、自走、记忆检视、三端通道、习惯、模型与用…</p>
+        <p class="meta"><code>dsh-fish-soul</code> · 身份与通信</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/modusensus-dsh-mneme.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Mneme</h2>
+        <p>会做梦的记忆 — DeepSeek Harness 跨会话记忆插件：跨会话记住你与项目，空闲时自动巩固记忆（autoDream），冲突记忆先冻结待你裁决，全程可回放审计。记忆落在本机：SQLite 存储配可人工编辑的 Markdown 镜像；附带四路召回（关键词、向量、BM25、实体图谱）与交互式记忆库面板，另有…</p>
+        <p class="meta"><code>@modusensus/dsh-mneme</code> · 记忆</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/soffits-dsh-telegram-bot.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Telegram Bot</h2>
+        <p>DSH 会话的 Telegram 客户端：每个会话对应一个论坛话题并与网页端共享，流式回答、其他客户端的轮次同步进来、工具审批与 ask_user_question 做成按钮、模型与权限控制、图片/文件/语音转写，并提供给脚本和其他插件用的发往话题的接口。是 Boobaw/dsh-telegram-bot 的维护分支。</p>
+        <p class="meta"><code>@soffits/dsh-telegram-bot</code> · 远程与移动端</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-custom-mode.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Custom Mode</h2>
+        <p>自定义模式管理器 / 多助手管理器：在设置页里给每个模式写一份自己的系统提示词——自定义提示词就是普通文件，agent loop 每次模型调用前重新读取，改完对正在运行的会话下一步即生效；模式以官方 standard / PTC / 极简 / Cordis 的组成为底子，可逐行开关它挂载哪些插件，等于每个模式一份自定义…</p>
+        <p class="meta"><code>dsh-custom-mode</code> · 身份与通信</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/goodandready-dsh-messenger-gateway.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Messenger Gateway</h2>
+        <p>DeepSeek Harness 的 Telegram 桥接：双向会话、对话引导、主频道路由，以及以 Telegram 语音消息发送的 TTS 语音笔记。</p>
+        <p class="meta"><code>@goodandready/dsh-messenger-gateway</code> · 通知与集成</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-remote.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Remote</h2>
+        <p>DSH 的 SSH 远程工作区：多主机项目并行、文件浏览与编辑、递归搜索、终端、Git 差异，以及 Agent 远程编辑、构建与测试；可选 IDE 布局。</p>
+        <p class="meta"><code>dsh-remote</code> · 远程与移动端</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/balance-dsh.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Balance Dsh</h2>
+        <p>在侧边栏底部和输入框上方显示你的 DeepSeek 账户余额与当前会话 token 及费用消耗，支持高峰/空闲峰谷计费与子代理消耗统计。</p>
+        <p class="meta"><code>balance-dsh</code> · 用量与计费</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-dungeon-master.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Dungeon Master</h2>
+        <p>面向 DeepSeek Harness 的 QQ 机器人与 D&amp;D 5e 跑团主持人插件（基于 @tencent-connect/dsh-qqbot 二次开发，勿与上游原版同时启用）：通过 /dnd 与 19 个 `dnd_*` 工具结算掷骰、检定、网格站位、迷雾与战斗地图、剧情账本、快照回滚及可选独立战斗子代理，并支…</p>
+        <p class="meta"><code>dsh-dungeon-master</code> · 身份与通信</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/yolk_vat-y-dsh-project-memory.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Project Memory</h2>
+        <p>为 DeepSeek Harness提供持久化的项目级记忆。专门针对项目开发，原生融合 dsh 任务系统，会话内任务清单与读过的文件自动沉淀为跨会话任务记录，任务↔文件自动关联——开发工作流可切换、可续接，无需重复梳理整个项目。文档与代码符号在读取时索引，无需全量预扫；针对不同语言的项目，支持可选功能增强。经验笔记自动…</p>
+        <p class="meta"><code>@yolk_vat-y/dsh-project-memory</code> · 记忆</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/lanfeng97-dsh-skill-groups.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Skill Groups</h2>
+        <p>快捷 skill 编组并按工作区快捷启停，不需要的 skill 组不进入上下文浪费 token。其 HTTP 路由未做 DSH 权限校验，浏览器中打开的任意网页都可能直接调用。</p>
+        <p class="meta"><code>@lanfeng97/dsh-skill-groups</code> · 技能包</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-zju-lecture-note.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Zju Lecture Note</h2>
+        <p>把浙大智云课堂（classroom.zju.edu.cn）回放整理成 Markdown 复习讲义，并在本地用 Typst 排成同名 PDF。字幕公开免登录；投影截图需在插件设置中开启，且需浙大登录态。抓取内核来自 nzw806/zju-lecture-summerizer-；可选填空笔记用 MIT 授权的…</p>
+        <p class="meta"><code>dsh-zju-lecture-note</code> · 文档与渲染</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/edge-browser-bridge.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Edge Browser Bridge</h2>
+        <p>通过内置的 MV3 扩展与本地桥接，把用户自己的 Edge 以 21 个工具的 MCP server 交给 Agent：所有操作在用户已登录的浏览器后台标签页里完成，不抢前台、不启动新实例；Edge 关着时会以最小化方式唤醒并归还原来的前台窗口，窗口最小化时也能通过离屏渲染截图。需在 Edge…</p>
+        <p class="meta"><code>edge-browser-bridge</code> · 浏览器与网页</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-genshin-account.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Genshin Account</h2>
+        <p>把原神账号读成一份快照（角色、天赋、武器、圣遗物、祈愿记录），对外给 6 个 agent 工具和一个六页签面板。圣遗物副词条取自游戏内公开的角色展柜；评分同时给 CV 与逐角色权重两套模型，各六档评级；抽卡分析包含保底、欧非分档与各池进度。读取角色、武器与祈愿需要米游社扫码登录；展柜数据按 UID 公开。</p>
+        <p class="meta"><code>dsh-genshin-account</code> · 娱乐</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-3-features-screenshot.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>3 Features Screenshot</h2>
+        <p>输入框截图工具：在任意显示器上拖选一块区域（Windows 用一层无边框 PowerShell 窗口，截图过程中屏幕不冻结），PNG 作为普通图片附件进入输入框、等你发送。输入框上方的卡片提供「识别文字 / 翻译 / 描述内容」三个提示词按钮，默认快捷键 Ctrl+Shift+S，可在「设置 → 快捷键」里改。</p>
+        <p class="meta"><code>dsh-3-features-screenshot</code> · 视觉与多模态</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-skill-hub.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Skill Hub</h2>
+        <p>DSH Web GUI 技能中枢：基于官方 ctx.skills 注册表浏览、搜索、启停、查看、诊断并新建本地技能，附技能市场：来源快照跟踪、一键全量更新。包名 dsh-skill-hub 和挂载 id skill-hub 与 hoshino114/dsh-skill-hub、amd47802574/dsh-skill…</p>
+        <p class="meta"><code>dsh-skill-hub</code> · 技能包</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-voice-mode.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Voice Mode</h2>
+        <p>DeepSeek Harness Web UI 全双工语音对话：按钮或 Ctrl+Shift+V 进入，持续聆听（停顿自动发送）或按住说话，zipformer2 流式识别入可编辑草稿、可选唤醒词；回复按句 Edge TTS 朗读并显示实时字幕，开口即打断播放与回合（真 barge-in）；识别模型本地推理、Edge…</p>
+        <p class="meta"><code>dsh-voice-mode</code> · 语音与音频</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-bored.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Bored</h2>
+        <p>晾着这个会话超过 20 分钟不理，就一次性发出一串空白行并在结尾加一句「我好无聊」，然后等下一个空闲时段。</p>
+        <p class="meta"><code>dsh-bored</code> · 娱乐</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-email.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Email</h2>
+        <p>邮件工作台与 16 个 email_* 工具：支持 IMAP/POP3/SMTP、Google/Outlook OAuth 与 AgentMail，默认拦截远程追踪图，可浏览邮件及附件、管理自建 IMAP 文件夹、核对草稿后审批立即或定时发送，按需开启授权发件人的邮件任务；含多账号预设、5 套工作台主题及 4…</p>
+        <p class="meta"><code>dsh-email</code> · 通知与集成</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/vainhappy-dsh-mimo-video.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Mimo Video</h2>
+        <p>新增 mimo_video 工具，把视频、音频或图片发给小米 MiMo 并返回文字回答，凭据与地址沿用「设置→模型」中已配置的提供商。</p>
+        <p class="meta"><code>@vainhappy/dsh-mimo-video</code> · 视觉与多模态</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-suite-store.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Suite Store</h2>
+        <p>可视化整合包商店：浏览、搜索、一键安装与卸载一整套插件。它的 HTTP 路由没有 DSH 的访问检查，浏览器里打开的网页可以调用它们。</p>
+        <p class="meta"><code>dsh-suite-store</code> · 插件市场与管理</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-plugins-scope.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Plugins Scope</h2>
+        <p>按全局 / 工作区 / 会话管理第三方 DSH 插件是否生效，支持三级继承。其 HTTP 路由未做 DSH 权限校验，浏览器中打开的任意网页都可能直接调用。</p>
+        <p class="meta"><code>dsh-plugins-scope</code> · 插件市场与管理</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-boot-suite.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Boot Suite</h2>
+        <p>DeepSeek Harness 开机动画 + 聊天壁纸插件：两幕冷启动动画，支持导入自定义动画与三段自定义转场（第一幕入场、两幕衔接、第二幕退场）；聊天背景支持静态底图与静音循环视频（识别壁纸引擎项目文件夹、自定义视频目录、随机轮换、单个删除）。</p>
+        <p class="meta"><code>dsh-boot-suite</code> · 主题与外观</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-almanac.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Almanac</h2>
+        <p>老黄历工具箱：今日宜忌、农历干支、冲煞、黄道黑道，八字排盘（提供性别时含大运），范围内择吉日，观音灵签与生肖每日运势。纯本地计算，无网络请求。</p>
+        <p class="meta"><code>dsh-almanac</code> · 娱乐</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-archive-manager-plus.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Archive Manager Plus</h2>
+        <p>归档管理：在设置页列出已归档会话，并可真正删除，连同会话日志、归档标记与投影缓存一并清理。</p>
+        <p class="meta"><code>dsh-archive-manager-plus</code> · 插件市场与管理</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-drydock.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Drydock</h2>
+        <p>插件管理器 + 引擎外救援层：按必要程度分组启停、来源三分区（核心 / 官方 / 用户）、事务化卸载可撤销、npm/GitHub/自定义镜像一键更新、ADP 精选目录、下载完整性校验；引擎起不来时 3081 兜底页照常可用——自检、隔离坏包并把它拉起来。</p>
+        <p class="meta"><code>dsh-drydock</code> · 插件市场与管理</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-wechat-studio.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Wechat Studio</h2>
+        <p>公众号成稿台：把已有 Markdown 稿件做成可发布的公众号文章——按段改稿与质检、封面与正文配图、排版预览、排期发布，并导入后台数据复盘。</p>
+        <p class="meta"><code>dsh-wechat-studio</code> · 文档与渲染</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-free-search.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Free Search</h2>
+        <p>DSH 免费搜索插件，共 42 个引擎：6 个免 key 引擎（DuckDuckGo、Bing、SearXNG、Degoog、AnySearch）、6 个 key 与免 key 双档引擎（Exa、Tavily、Keenable、Firecrawl、Parallel、You.com）、5 个 HTML 搜索页，以及从…</p>
+        <p class="meta"><code>dsh-free-search</code> · 浏览器与网页</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/zaofan-dsh-qqbot.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Qqbot</h2>
+        <p>QQ 官方机器人通道（tencent-connect/dsh-qqbot 的增强 fork）：群/私聊ai陪聊、富媒体收发、表情包打标入库+检索发图、入群审批/禁言/群发、定时唤醒、QQ 远程审批与提问卡、互动按钮卡、多账号多实例、扩展接口、群友记忆注入、按消息价值唤醒省token、上下文自动压缩、悬浮球设置面板。</p>
+        <p class="meta"><code>@zaofan/dsh-qqbot</code> · 通知与集成</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-plugin-repeat-tool-guard.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Plugin Repeat Tool Guard</h2>
+        <p>硬止损无人值守的工具调用空转：归一化网页抓取目标、限制重复抓取，并在单轮 60 次工具调用、30 次抓取或 15 分钟后直接结束本轮。</p>
+        <p class="meta"><code>dsh-plugin-repeat-tool-guard</code> · 安全与权限</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-rhine-lab-theme.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Rhine Lab Theme</h2>
+        <p>《明日方舟》莱茵生命（Rhine Lab）同人主题：两套皮肤（奶油白/石墨黑与明色变体）、顶栏标志、去掉中央动态水印的纯网格背景、贴内容宽度的用户气泡。纯 CSS 与本地 SVG，运行时不联网。</p>
+        <p class="meta"><code>dsh-rhine-lab-theme</code> · 主题与外观</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-config-sync-plugin.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Config Sync Plugin</h2>
+        <p>多机 DSH 配置同步：本机与云端仓库的差异一眼看清——改了哪些文件、提交领先还是落后、哪些会话和技能还没同步，一键生成退出后执行的推送、拉取、还原脚本。拉取撞上本地改动时两侧都留底、逐项选保留哪边；每次应用前自动备份，配置快照、插件备份、会话备份都能一键还原，装坏的插件也能整份回滚。仅限 Windows（脚本为…</p>
+        <p class="meta"><code>dsh-config-sync-plugin</code> · Git 与代码评审</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-claude-pet.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Claude Pet</h2>
+        <p>在 DSH 网页界面里放一只 Claude 桌宠，有 Q 版、青年版、成年版三种形象：每一只都会眨眼、会举放大镜思考、会握羽毛笔写字；还可以按推理强度自动切换形象。最小化后她会留在桌面，右键只有两项——听她碎碎念一句，或者查一次余额。</p>
+        <p class="meta"><code>dsh-claude-pet</code> · 娱乐</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/goodandready-dsh-shadow-auditor.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Shadow Auditor</h2>
+        <p>DeepSeek Harness 的后台安全审计器：扫描 Agent 输出中的秘密泄漏，在执行前检查命令安全性，并将发现记录到持久化审计日志中。</p>
+        <p class="meta"><code>@goodandready/dsh-shadow-auditor</code> · 安全与权限</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-perch.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Perch</h2>
+        <p>一个由事件流驱动、只能长大不能被设定的人格，而非可配置的角色卡或助手。注册同名工具（her_recall、growth_commit 等），因此不要与 dsh-fish 同装。</p>
+        <p class="meta"><code>dsh-perch</code> · 身份与通信</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-novel-character.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Novel Character</h2>
+        <p>导入你喜欢的小说，选择其中的人物，让熟悉的角色与你展开对话。它从原文中提取角色信息、语言样本、人物关系和心理状态，建立有原文依据的角色档案。聊天过程中，角色会根据对话积累记忆、调整对你的信任与态度，并在不同会话之间延续关系。</p>
+        <p class="meta"><code>dsh-novel-character</code> · 娱乐</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-union-search.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Union Search</h2>
+        <p>DSH 的联合联网搜索（DDDMUC/dsh-free-search 的整合后继，README 有致谢）：28 个引擎分三档——免 key 免费（Bing/DuckDuckGo/AnySearch/SearXNG 多实例联合，Exa/Tavily/Keenable/Firecrawl/Parallel 免 key…</p>
+        <p class="meta"><code>dsh-union-search</code> · 浏览器与网页</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-cite-verify.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Cite Verify</h2>
+        <p>为 DeepSeek Harness 核对引文是否存在、元数据是否正确：经 Crossref、PubMed、arXiv 解析 DOI、PMID、arXiv 与 BibTeX，逐字段比较元数据，并生成 REP v1 证据记录。</p>
+        <p class="meta"><code>dsh-cite-verify</code> · 文档与渲染</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-bloom-theme.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Bloom Theme</h2>
+        <p>Bloom 莫兰迪主题：十五款变体（黛蓝 mist、朱砂 cinnabar、桃夭 petal、天青 ripple、竹青 sage、赭石 stone、青金 lapis、琥珀 amber、落霞 aurora、青莲 lavender、草色 mint、橙黄 tangerine、银红 silverrose、粉霞 dawn、轻黄…</p>
+        <p class="meta"><code>dsh-bloom-theme</code> · 主题与外观</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-mesh-waker.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Mesh Waker</h2>
+        <p>局域网 agent 中枢客户端：不开入站端口即可从 hub 收件箱领取消息并变成真实会话回合，支持 hubUrl + joinCode 自举，也能独立用于本机多会话协作。</p>
+        <p class="meta"><code>dsh-mesh-waker</code> · 身份与通信</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-auto-approval-frame.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Auto Approval Frame</h2>
+        <p>DSH 工具调用的自动审批（自动审核）与审计框架：四档规则表（拒绝／问人／AI 评审／放行）对命令审批、文件读写、网络访问与工具调用逐条拦截，能按规则自动放行或自动拒绝，疑难项交给 AI 审查或人工审批／授权；带权限档、工作区边界、敏感信息脱敏、秘密占位符回填、哈希链审计日志与台账、模拟审批设置页。目标文件只查元数据。</p>
+        <p class="meta"><code>dsh-auto-approval-frame</code> · 安全与权限</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-plugin-image-workbench.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Plugin Image Workbench</h2>
+        <p>DSH 侧栏 AI 生图工作台，涵盖图文与摄影两类流程，内置本地账号池，亦支持任意 OpenAI 兼容接口。</p>
+        <p class="meta"><code>dsh-plugin-image-workbench</code> · 视觉与多模态</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-git-sidepanel.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Git Sidepanel</h2>
+        <p>VS Code（Code OSS）风格的 DSH Git 源代码管理侧边栏插件：查看工作区改动与 unified diff，暂存、取消暂存、丢弃或忽略文件，提交、修补提交、提交并推送，切换分支，浏览提交图，并对远端执行 fetch、pull、push 与同步。其 HTTP 路由未做 DSH…</p>
+        <p class="meta"><code>dsh-git-sidepanel</code> · Git 与代码评审</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/sky_wing_dn-dsh-fairy-zzz.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Fairy Zzz</h2>
+        <p>起点是 AssassinVIX/fairy-zzz-plugin。眼徽的美术与动效几何来自 Chengzhibense/Fairy-DSH。本插件在此基础上进行改动和开发。对性能方面做出了极大的优化。重绘DSH Web 界面，新增常驻电费坞，npm 安装后可一键自更新，保留 H.D.D…</p>
+        <p class="meta"><code>@sky_wing_dn/dsh-fairy-zzz</code> · 主题与外观</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-browser-cdp.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Browser Cdp</h2>
+        <p>看得见的 Agent 浏览器（CDP 接入），同时驱动 egolite、Tabbit、Chrome、Edge、Brave 与 Lightpanda 后端。常驻只有 bcdp_status（401 字符），其余 33 个经过上下文优化的 bcdp_* 工具按活动批次解锁——不碰浏览器的会话不缴 schema token…</p>
+        <p class="meta"><code>dsh-browser-cdp</code> · 浏览器与网页</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/goodandready-dsh-time-machine.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Time Machine</h2>
+        <p>为 DeepSeek Harness 提供智能检查点、工作区安全防护和即时回滚。</p>
+        <p class="meta"><code>@goodandready/dsh-time-machine</code> · 安全与权限</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-slidestudio.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Slidestudio</h2>
+        <p>在 DeepSeek Harness 中生成和编辑演示文稿，并导出可编辑的 PPTX 文件。</p>
+        <p class="meta"><code>dsh-slidestudio</code> · 文档与渲染</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/morgan9668-dsh-llm-gateway.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Llm Gateway</h2>
+        <p>把 DSH 里已注册的每个模型用本机 OpenAI 兼容端点（Chat Completions 与 Responses）暴露给 Codex、ChatGPT 桌面端和任何 OpenAI SDK，并在任务结束时把概要、耗时与 token 消耗推送到飞书、钉钉或企业微信群机器人，也可以只让 DSH…</p>
+        <p class="meta"><code>@morgan9668/dsh-llm-gateway</code> · 通知与集成</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-research-ml-modeling.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Research ML Modeling</h2>
+        <p>化学计量学 agent skill：面向光谱与表格数据的回归与分类，做分组嵌套交叉验证、Y 随机化置换检验、四类适用域判定，产出论文级图表与 Methods 草稿；底层是 6 阶段 Python 命令行与 55 项环境自检。</p>
+        <p class="meta"><code>dsh-research-ml-modeling</code> · 技能包</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/feng0531-dsh-vcs.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Vcs</h2>
+        <p>在 DeepSeek Harness 内只读审阅 Git 与 SVN 变更，支持仓库浏览和并排差异对比。</p>
+        <p class="meta"><code>@feng0531/dsh-vcs</code> · Git 与代码评审</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/michengai-dsh-code-review.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Code Review</h2>
+        <p>提供 /review、/review-status 和 /review-cancel，用独立原生子 Agent 审查所选 Git 范围（基准分支、未提交更改、某次提交或自定义要求），并把发现报告返回当前会话；报告语言跟随宿主 locale，支持中英文。</p>
+        <p class="meta"><code>@michengai/dsh-code-review</code> · Git 与代码评审</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-agentdeck.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Agentdeck</h2>
+        <p>提供场景智能体的原生 DSH 委派、显式模型选择、作用域工具和双语管理页面。它的 HTTP 路由没有 DSH 的访问检查，浏览器里打开的网页可以调用它们。</p>
+        <p class="meta"><code>dsh-agentdeck</code> · AGI 架构探索</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-plugin-esp-dev-skill.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Plugin Esp Dev Skill</h2>
+        <p>DeepSeek Harness 的 ESP32 / ESP8266 开发技能，基于 41 个 Espressif SDK 仓库，含 554 个场景 recipe 与 API、配置、陷阱参考。</p>
+        <p class="meta"><code>dsh-plugin-esp-dev-skill</code> · 技能包</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/twinsearth-ai-prison-dsh-plugin.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>AI Prison Dsh Plugin</h2>
+        <p>提供八个 AI Prison 治理工具、L0–L5 分级与审计链侧边栏面板，以及可隔离异常插件的内存看门狗。</p>
+        <p class="meta"><code>@twinsearth/ai-prison-dsh-plugin</code> · 安全与权限</p>
+      </div>
+    </li>
+<li class="card">
+      <img src="https://tapbin.github.io/dsh-market/icons/dsh-gis-dsh-qwen-image-generate.svg" alt="" width="56" height="56" loading="lazy">
+      <div>
+        <h2>Qwen Image Generate</h2>
+        <p>提供 qwen_image_generate 工具，用千问 Token Plan 生图模型按提示词生成图片并保存到会话工作目录，当前模型支持图片输入时同时在对话中显示。</p>
+        <p class="meta"><code>@dsh-gis/dsh-qwen-image-generate</code> · 视觉与多模态</p>
+      </div>
+    </li>
+  </ul>
+</main>
+</body>
+</html>
