@@ -2,8 +2,9 @@
 
 一个可直接添加到 DeepSeek Harness「发现」页的**插件市场索引源**，按 DSH 的 plugin market index format 1 发布。
 
-- 索引地址：`https://<owner>.github.io/dsh-market/index.json`
-- 网页预览：`https://<owner>.github.io/dsh-market/`
+- 索引地址：`https://tapbin.github.io/dsh-market/index.json`
+- 网页预览：`https://tapbin.github.io/dsh-market/`
+- 仓库：`https://github.com/tapbin/dsh-market`
 - 每个列出的版本都来自 npm registry，并在构建时重新核对包名、版本、发布时间、`engines.dsh`，以及该版本确实声明了 `dsh.bundle`。
 
 ## 在 DSH 里使用
@@ -47,7 +48,7 @@ scripts/
 npm ci
 npm run build        # 刷新 npm 数据并写入 index.json / icons
 npm run validate     # 用官方解析器 + 生成器义务校验
-npm run site         # 生成 _site/
+npm run site         # 生成落地页 index.html（以及本地预览用的 _site/）
 node scripts/select.mjs --limit 120   # 重新挑选（会改写 market.json）
 ```
 
@@ -55,13 +56,13 @@ node scripts/select.mjs --limit 120   # 重新挑选（会改写 market.json）
 
 ## 自动更新
 
-`.github/workflows/deploy.yml` 在每次推送、每天定时（03:17 UTC）和手动触发时：
+`.github/workflows/refresh.yml` 在每次推送、每天定时（03:17 UTC）和手动触发时：
 
 1. 安装依赖；
-2. `npm run build` 重新读取 npm，刷新版本、发布时间、下载量；
+2. `npm run build` 重新读取 npm，刷新版本与发布时间；
 3. `npm run validate -- --verify-registry`；
-4. 有变化就提交回仓库；
-5. 生成 `_site/` 并发布到 GitHub Pages。
+4. 重新生成落地页 `index.html`；
+5. 有变化就提交回仓库，GitHub Pages 直接从 `main` 分支发布（`.nojekyll` 已就位，不需要额外的部署工作流）。
 
 ## 安全与信任
 
