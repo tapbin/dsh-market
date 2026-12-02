@@ -24,9 +24,9 @@ dsh plugin add <name>
 - 是 npm 上真实发布的 DSH bundle（`package.json` 中声明了 `dsh.bundle`）；
 - 声明的 `engines.dsh`（如果有）能被当前 DSH 版本接受；
 - 最近 120 天内发布过，仓库和描述可读；
-- 人工精选：按分类配额挑选，不超过 120 个，避免把市场变成 npm 镜像。
+- **按 npm 周下载量排序**，取前 200 个；索引声明 `downloads` 与 `stars` 两个排序键，DSH 里可直接按周下载量排序。
 
-候选名单来自社区目录 [awesome-dsh-plugin](https://awesome-dsh-plugin.com)，但**只把名字当线索**：标题之外的所有事实字段（版本、时间、引擎范围、安装 spec）都由 `scripts/build.mjs` 从 npm 重新读取生成。
+候选名单和下载量来自社区目录 [awesome-dsh-plugin](https://awesome-dsh-plugin.com) 的每日快照，但**只当线索**：包名、版本、发布时间、`engines.dsh`、安装 spec 都由 `scripts/build.mjs` 重新从 npm 读取核对。
 
 ## 目录结构
 
